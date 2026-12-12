@@ -11,22 +11,20 @@ order: 0
 ## اگر تازه آمده‌اید
 
 - [سروران چیست و چطور کار می‌کند؟](./getting-started/index.md)
-- [ورود به حساب و احراز هویت](./account/index.md)
-- [کیف پول و نحوهٔ محاسبهٔ هزینه](./billing/index.md)
+- [ورود به حساب و احراز هویت](./account/profile/index.md)
+- [کیف پول و نحوهٔ محاسبهٔ هزینه](./account/wallet/index.md)
 
 ## راه‌اندازی سرویس
 
 - [وردپرس اشتراکی](./shared-wordpress/index.md)
-- [میزبانی Docker](./docker/index.md)
-- [میزبانی Docker Compose](./docker-compose/index.md)
-- [مدیریت اپلیکیشن‌ها و سرویس‌ها](./applications/index.md)
+- [Docker و Docker Compose](./docker/index.md)
 - [دامنهٔ اختصاصی](./domains/index.md)
 - [ایمیل سازمانی](./business-email/index.md)
 - [اپلیکیشن‌های آماده](./ready-apps/index.md)
 
 ## کمک لازم دارید؟
 
-اگر جوابتان را اینجا پیدا نکردید، از پنل سروران [تیکت ثبت کنید](./support/index.md). همکاران ما پیامتان را می‌خوانند و جواب می‌دهند.
+اگر جوابتان را اینجا پیدا نکردید، از پنل سروران [تیکت ثبت کنید](./account/support/index.md). همکاران ما پیامتان را می‌خوانند و جواب می‌دهند.
 
 ---
 

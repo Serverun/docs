@@ -11,4 +11,4 @@ order: 10
 3. [سروران چه خدماتی دارد؟](./what-serverun-offers.md)
 4. [فاز آلفا چیست؟](./what-is-phase-alpha.md)
 
-بعد از آن، با [ورود به حساب و احراز هویت](../account/index.md) ادامه دهید.
+بعد از آن، با [ورود به حساب و احراز هویت](../account/profile/index.md) ادامه دهید.
