@@ -14,11 +14,11 @@ order: 0
 
 ## راهنما
 
+- [دامنه اختصاصی](./domains/index.md)
 - [راهنمای وردپرس اشتراکی](./shared-wordpress/index.md)
 - [میزبانی Docker](./docker/index.md)
 - [میزبانی Docker Compose](./docker-compose/index.md)
 - [ایمیل سازمانی](./business-email/index.md)
-- [TeamSpeak](./teamspeak/index.md)
 - [اپلیکیشن‌های آماده](./ready-apps/index.md)
 
 ## پشتیبانی
