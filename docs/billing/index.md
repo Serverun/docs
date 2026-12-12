@@ -12,7 +12,7 @@ order: 80
 - [شارژ کیف پول](./top-up.md)
 - [وضعیت پرداخت](./payment-status.md)
 - [هدیهٔ شارژ](./gift-credit.md)
-- [سابقهٔ کسر از کیف پول](./deductions-history.md)
+- [سابقهٔ پرداخت‌ها](./deductions-history.md)
 - [فاکتورها](./invoices.md)
 - [وقتی موجودی تمام می‌شود](./low-balance.md)
 - [برداشت و بازگشت وجه](./refunds.md)
