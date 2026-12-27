@@ -1,7 +1,7 @@
 ---
 title: ساخت سرویس Docker Compose
 description: قدم‌به‌قدم از انتخاب مخزن تا بالا آمدن همهٔ سرویس‌ها.
-order: 34
+order: 44
 ---
 
 در این راهنما یک پروژهٔ Docker Compose را از مخزن کد به یک اپلیکیشن در حال اجرا تبدیل می‌کنید.
@@ -9,7 +9,7 @@ order: 34
 ## قبل از شروع
 
 - [احراز هویت](../../account/profile/verification.md) را کامل کرده باشید و کیف پول حداقل موجودی لازم را داشته باشد.
-- فایل Compose در مخزن باشد، مثلاً `compose.yaml` یا `docker-compose.yml`.
+- فایل Compose در مخزن باشد، مثلاً `compose.yaml` یا `docker-compose.yml`. [نمونهٔ فایل Compose](../examples/compose.md) را ببینید.
 - برای مخزن خصوصی یا استقرار خودکار با هر push، اول [حساب GitHub را وصل کنید](../manage/connect-github.md).
 
 ## ۱. نوع اپلیکیشن را انتخاب کنید
