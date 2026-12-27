@@ -20,5 +20,6 @@ order: 30
 - [ساخت سایت وردپرسی](./create-site.md)
 - [مدیریت سایت و اتصال دامنه](./manage-site.md)
 - [فایل‌ها، پشتیبان‌گیری و بازیابی](./files-and-backups.md)
+- [آوردن سایت وردپرسی از هاست دیگر](./move-from-another-host.md)
 - [بررسی مصرف و هزینه](./usage-and-billing.md)
 - [مشکلات رایج](./troubleshooting.md)
