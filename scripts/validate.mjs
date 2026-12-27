@@ -55,6 +55,69 @@ if (markdown.length === 0) {
   errors.push("docs/ contains no .md files");
 }
 
+// Heading ids exactly as the site makes them (apps/web/lib/docs/render.ts):
+// lower case, NFKC, everything but letters, digits, spaces and "-" removed
+// (so ZWNJ and "؟" go), spaces become "-", repeats get "-2", "-3"...
+function headingIds(source) {
+  const ids = new Set();
+  const seen = new Map();
+  let fence = null;
+  for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    const marker = /^\s*(```+|~~~+)/.exec(line);
+    if (marker) {
+      if (fence === null) {
+        fence = marker[1][0];
+      } else if (marker[1][0] === fence) {
+        fence = null;
+      }
+      continue;
+    }
+    if (fence !== null) {
+      continue;
+    }
+    const heading = /^#{1,6}\s+(.*?)\s*#*\s*$/.exec(line);
+    if (!heading) {
+      continue;
+    }
+    const text = heading[1]
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/<[^>]+>/g, "")
+      .replace(/[*_`~]/g, "")
+      .trim();
+    const base =
+      text
+        .toLowerCase()
+        .normalize("NFKC")
+        .replace(/[^\p{L}\p{N}\s-]/gu, "")
+        .trim()
+        .replace(/\s+/g, "-") || "section";
+    const count = seen.get(base) ?? 0;
+    seen.set(base, count + 1);
+    ids.add(count === 0 ? base : `${base}-${count + 1}`);
+  }
+  return ids;
+}
+
+const idsCache = new Map();
+async function idsOf(file) {
+  if (!idsCache.has(file)) {
+    const source = await fs.readFile(file, "utf8");
+    const parsed = parseFrontmatter(source);
+    const body =
+      parsed === null ? source : source.slice(source.indexOf("\n---", 4) + 4);
+    idsCache.set(file, headingIds(body));
+  }
+  return idsCache.get(file);
+}
+
+function decodeFragment(fragment) {
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
+}
+
 const slugs = new Map();
 for (const file of markdown) {
   const relative = path.relative(root, file).split(path.sep).join("/");
@@ -96,11 +159,16 @@ for (const file of markdown) {
   const linkPattern = /!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
   for (const match of source.matchAll(linkPattern)) {
     const href = match[1];
-    if (/^(https?:|mailto:|#)/i.test(href)) {
+    if (/^(https?:|mailto:)/i.test(href)) {
       continue;
     }
+    const hashAt = href.indexOf("#");
+    const fragment = hashAt === -1 ? "" : decodeFragment(href.slice(hashAt + 1));
     const target = href.split(/[?#]/)[0];
     if (!target) {
+      if (fragment && !(await idsOf(file)).has(fragment)) {
+        errors.push(`${relative}: no heading for anchor: ${href}`);
+      }
       continue;
     }
     let resolved;
@@ -116,6 +184,12 @@ for (const file of markdown) {
       const stat = await fs.stat(resolved);
       if (!stat.isFile()) {
         errors.push(`${relative}: link target is not a file: ${href}`);
+      } else if (
+        fragment &&
+        /\.md$/i.test(resolved) &&
+        !(await idsOf(resolved)).has(fragment)
+      ) {
+        errors.push(`${relative}: no heading for anchor: ${href}`);
       }
     } catch {
       errors.push(`${relative}: broken link: ${href}`);

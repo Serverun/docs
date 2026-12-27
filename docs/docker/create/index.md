@@ -1,7 +1,7 @@
 ---
 title: ساخت
 description: سرویس Docker یا Docker Compose را از روی مخزن کد بسازید و از بیرون به آن دسترسی داشته باشید.
-order: 31
+order: 41
 ---
 
 اولین قدم، ساختن سرویس است. اگر پروژه‌تان یک Dockerfile دارد، سرویس Docker بسازید. اگر چند سرویس را با یک فایل Compose کنار هم تعریف کرده‌اید، سرویس Docker Compose را انتخاب کنید. هر دو راه چند دقیقه بیشتر طول نمی‌کشند.
@@ -15,6 +15,10 @@ order: 31
 
 - [ساخت سرویس Docker Compose](./compose-service.md)
 - [سرویس‌ها، endpointها و شبکهٔ داخلی](./compose-services-and-access.md)
+
+## هنوز Dockerfile ندارید؟
+
+از [نمونه‌های Dockerfile](../examples/dockerfile.md) و [نمونهٔ فایل Compose](../examples/compose.md) شروع کنید.
 
 ## به مشکل خوردید؟
 
